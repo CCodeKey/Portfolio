@@ -56,7 +56,7 @@
                 </div>
                 <h2>Gabriel Tertuliano</h2>
                 <p data-i18n="about-desc" style="text-align: left;">
-                    Tenho 21 anos, sou apaixonado por música, tecnologia e viagens. Meu principal foco é o desenvolvimento back-end e, nos últimos tempos, também tenho me dedicado bastante à leitura.
+                    Tenho {{age}} anos, sou apaixonado por música, tecnologia e viagens. Meu principal foco é o desenvolvimento back-end e, nos últimos tempos, também tenho me dedicado bastante à leitura.
                 </p>
                 <br>
                 <p style="text-align: left;">
@@ -292,7 +292,7 @@
                     "resume-btn": "Baixar PDF",
 
                     "win-title-about": "System Information: /sobre mim",
-                    "about-desc": "Tenho 20 anos, sou apaixonado por música, tecnologia e viagens. Meu principal foco é o desenvolvimento back-end e, nos últimos tempos, também tenho me dedicado bastante à leitura.",
+                    "about-desc": "Tenho {{age}} anos, sou apaixonado por música, tecnologia e viagens. Meu principal foco é o desenvolvimento back-end e, nos últimos tempos, também tenho me dedicado bastante à leitura.",
                     "about-edu": "<strong>Formação:</strong>",
                     "about-edu-1": "<strong>•</strong> Técnico em Informática (2020 - 2023) IFPB - Campus Itaporanga",
                     "about-edu-2": "<strong>•</strong> Cursando Análise e Desenvolvimento de Sistemas (2024 - 2027) IFPB - Campus Monteiro",
@@ -332,7 +332,7 @@
                     "resume-btn": "Download PDF",
 
                     "win-title-about": "System Information: /about me",
-                    "about-desc": "I am 20 years old, passionate about music, technology, and traveling. My main focus is back-end development, and lately, I've also been dedicating a lot of time to reading.",
+                    "about-desc": "I am {{age}} years old, passionate about music, technology, and traveling. My main focus is back-end development, and lately, I've also been dedicating a lot of time to reading.",
                     "about-edu": "<strong>Education:</strong>",
                     "about-edu-1": "<strong>•</strong> IT Technician (2020 - 2023) IFPB - Itaporanga Campus",
                     "about-edu-2": "<strong>•</strong> Studying Systems Analysis and Development (2024 - 2027) IFPB - Monteiro Campus",
@@ -363,6 +363,31 @@
             };
 
             let currentLang = "pt";
+
+            function calculateAge() {
+                const birthDate = new Date(2005, 2, 3);
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+
+                const birthdayHasNotHappened =
+                    today.getMonth() < birthDate.getMonth() ||
+                    (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate());
+
+                if (birthdayHasNotHappened) {
+                    age--;
+                }
+
+                return age;
+            }
+
+            function applyTranslations() {
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (translations[currentLang] && translations[currentLang][key]) {
+                        element.innerHTML = translations[currentLang][key].replace('{{age}}', calculateAge());
+                    }
+                });
+            }
 
             function toggleLanguage() {
                 // 1. Alternar a variável de idioma
@@ -400,13 +425,10 @@
                 }
 
                 // 4. Traduzir os textos
-                document.querySelectorAll('[data-i18n]').forEach(element => {
-                    const key = element.getAttribute('data-i18n');
-                    if (translations[currentLang] && translations[currentLang][key]) {
-                        element.innerHTML = translations[currentLang][key];
-                    }
-                });
+                applyTranslations();
             }
+
+            applyTranslations();
 
 
             let zIndexCounter = 100;
